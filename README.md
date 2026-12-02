@@ -39,9 +39,16 @@ The chart also marks the **max-Sharpe (tangency) portfolio**, the point with the
 
 ## Quick start
 
-```bash
-pip install -r requirements.txt
+One-time setup. This creates a `.venv` folder in the project and installs everything into it, so you don't need `pip` on your PATH:
 
+```bash
+./setup.sh
+```
+
+Then, in every new terminal:
+
+```bash
+source .venv/bin/activate
 python frontier.py                                   # AAPL MSFT JPM XOM, last 5 years
 python frontier.py --tickers NVDA KO TLT GLD         # any tickers
 python frontier.py --start 2015-01-01 --end 2025-01-01
@@ -71,7 +78,7 @@ Max Sharpe (rf=4.0%)   ret 21.52%  vol 20.62%  | DEMO-A   0.0%  DEMO-B  50.5%  D
 ## Tests
 
 ```bash
-pytest -q
+source .venv/bin/activate && pytest -q
 ```
 
 The tests check that frontier weights are fully invested and long-only, that the efficient branch rises in both risk and return, and that the global minimum-variance portfolio matches the closed form `Σ⁻¹1 / 1ᵀΣ⁻¹1` when shorting is allowed. They also check that none of 10,000 random portfolios beats the frontier or the max-Sharpe portfolio.
